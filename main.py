@@ -663,7 +663,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 lang = context.user_data.get("lang", "ru")
 
     try:
-        saved = await get_user_settings(user_id)
+        try:saved = await get_user_settings(user_id)
         if saved and saved.get("language") in TEXTS:
             lang = saved["language"]
             context.user_data["lang"] = lang
