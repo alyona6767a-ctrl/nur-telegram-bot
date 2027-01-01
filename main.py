@@ -2,6 +2,7 @@
 import os
 import logging
 import httpx
+
 from openai import AsyncOpenAI
 from telegram import Update, ReplyKeyboardMarkup
 from telegram.ext import (
