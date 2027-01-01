@@ -1,4 +1,10 @@
 import os
+BOT_TOKEN = (
+    os.getenv("TELEGRAM_BOT_TOKEN")
+    or os.getenv("BOT_TOKEN")
+    or os.getenv("TELEGRAM_TOKEN")
+    or os.getenv("TOKEN")
+)
 import logging
 from datetime import datetime, time
 from zoneinfo import ZoneInfo
