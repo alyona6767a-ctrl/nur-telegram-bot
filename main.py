@@ -660,10 +660,10 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
    
     # Language selection.
     if message in ["🇷🇺 Русский", "Русский"]:
-                lang = context.user_data.get("lang", "ru")
+        lang = context.user_data.get("lang", "ru")
 
     try:
-        try:saved = await get_user_settings(user_id)
+        saved = await get_user_settings(user_id)
         if saved and saved.get("language") in TEXTS:
             lang = saved["language"]
             context.user_data["lang"] = lang
@@ -671,7 +671,6 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         logger.exception("Could not retrieve language")
 
     t = TEXTS[lang]
-
     if message in ["ð Ð¡Ð¼ÐµÐ½Ð¸ÑÑ ÑÐ·ÑÐº", "ð Change language"]:
         context.user_data["ai_mode"] = False
         context.user_data["waiting_for_language"] = True
