@@ -459,6 +459,7 @@ async def post_init(application: Application):
 # BOT COMMANDS
 # ----------------------------
 
+
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     context.user_data["ai_mode"] = False
     context.user_data["history"] = []
@@ -474,17 +475,19 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
         context.user_data["lang"] = lang
         await update.message.reply_text(
             TEXTS[lang]["welcome"] + "\n\n" + TEXTS[lang]["menu"],
-            reply_markup=ReplyKeyboardMarkup(TEXTS[lang]["buttons"], resize_keyboard=True),
-        )
-    else:
-        await update.message.reply_text(
-            "ÐÑÑÐ°Ð»ÑÐ¼Ñ Ð°Ð»ÐµÐ¹ÐºÑÐ¼! ð\n\n" + TEXTS["ru"]["language"],
             reply_markup=ReplyKeyboardMarkup(
-                [["ð·ðº Ð ÑÑÑÐºÐ¸Ð¹", "ð¬ð§ English"]],
+                TEXTS[lang]["buttons"],
                 resize_keyboard=True,
             ),
         )
-
+    else:
+        await update.message.reply_text(
+            TEXTS["ru"]["welcome"] + "\n\n" + TEXTS["ru"]["language"],
+            reply_markup=ReplyKeyboardMarkup(
+                [["🇷🇺 Русский", "🇬🇧 English"]],
+                resize_keyboard=True,
+            ),
+        )
 
 async def setup_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     lang = context.user_data.get("lang", "ru")
@@ -654,8 +657,9 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await update.message.reply_text(TEXTS[lang]["bad_city"])
         return
 
+   
     # Language selection.
-    if message in ["ð·ðº Ð ÑÑÑÐºÐ¸Ð¹", "Ð ÑÑÑÐºÐ¸Ð¹"]:
+    if message in ["🇷🇺 Русский", "Русский"]:
         lang = "ru"
         context.user_data["lang"] = lang
         context.user_data["ai_mode"] = False
@@ -663,11 +667,14 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await save_user_settings(user_id, language=lang)
         await update.message.reply_text(
             TEXTS[lang]["welcome"] + "\n\n" + TEXTS[lang]["menu"],
-            reply_markup=ReplyKeyboardMarkup(TEXTS[lang]["buttons"], resize_keyboard=True),
+            reply_markup=ReplyKeyboardMarkup(
+                TEXTS[lang]["buttons"],
+                resize_keyboard=True,
+            ),
         )
         return
 
-    if message in ["ð¬ð§ English", "English"]:
+    if message in ["🇬🇧 English", "English"]:
         lang = "en"
         context.user_data["lang"] = lang
         context.user_data["ai_mode"] = False
@@ -675,12 +682,15 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         await save_user_settings(user_id, language=lang)
         await update.message.reply_text(
             TEXTS[lang]["welcome"] + "\n\n" + TEXTS[lang]["menu"],
-            reply_markup=ReplyKeyboardMarkup(TEXTS[lang]["buttons"], resize_keyboard=True),
+            reply_markup=ReplyKeyboardMarkup(
+                TEXTS[lang]["buttons"],
+                resize_keyboard=True,
+            ),
         )
         return
 
     lang = context.user_data.get("lang", "ru")
-    try:
+
         saved = await get_user_settings(user_id)
         if saved and saved.get("language") in TEXTS:
             lang = saved["language"]
