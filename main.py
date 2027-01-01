@@ -11,7 +11,7 @@ from telegram.ext import (
     ContextTypes,
     filters,
 )
-
+import httpx
 # ----------------------------
 # LOGGING
 # ----------------------------
