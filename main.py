@@ -321,7 +321,7 @@ async def handle_message(
             response = await client.chat.completions.create(
                 model=MODEL,
                 messages=messages,
-                max_completion_tokens=700,
+                max_completion_tokens=1800,
             )
 
             answer = (
