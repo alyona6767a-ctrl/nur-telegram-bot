@@ -48,7 +48,65 @@ BOT_TOKEN = (
 # ----------------------------
 # TEXTS
 # ----------------------------
+# ----------------------------
+# SUPABASE DATABASE
+# ----------------------------
 
+SUPABASE_URL = os.getenv("SUPABASE_URL", "").rstrip("/")
+SUPABASE_SERVICE_ROLE_KEY = os.getenv("SUPABASE_SERVICE_ROLE_KEY", "")
+
+
+async def get_user_settings(telegram_id):
+    if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
+        return None
+
+    headers = {
+        "apikey": SUPABASE_SERVICE_ROLE_KEY,
+        "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+    }
+
+    params = {
+        "select": "*",
+        "telegram_id": f"eq.{telegram_id}",
+    }
+
+    async with httpx.AsyncClient(timeout=15) as session:
+        response = await session.get(
+            f"{SUPABASE_URL}/rest/v1/user_settings",
+            headers=headers,
+            params=params,
+        )
+        response.raise_for_status()
+        rows = response.json()
+
+    return rows[0] if rows else None
+
+
+async def save_user_settings(telegram_id, **settings):
+    if not SUPABASE_URL or not SUPABASE_SERVICE_ROLE_KEY:
+        return False
+
+    headers = {
+        "apikey": SUPABASE_SERVICE_ROLE_KEY,
+        "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
+        "Prefer": "resolution=merge-duplicates,return=minimal",
+    }
+
+    payload = {
+        "telegram_id": telegram_id,
+        **settings,
+    }
+
+    async with httpx.AsyncClient(timeout=15) as session:
+        response = await session.post(
+            f"{SUPABASE_URL}/rest/v1/user_settings",
+            headers=headers,
+            params={"on_conflict": "telegram_id"},
+            json=payload,
+        )
+        response.raise_for_status()
+
+    return True
 TEXTS = {
     "ru": {
         "welcome": (
