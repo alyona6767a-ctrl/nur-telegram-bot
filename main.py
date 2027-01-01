@@ -660,7 +660,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
    
     # Language selection.
     if message in ["🇷🇺 Русский", "Русский"]:
-            lang = context.user_data.get("lang", "ru")
+                lang = context.user_data.get("lang", "ru")
 
     try:
         saved = await get_user_settings(user_id)
