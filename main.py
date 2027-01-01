@@ -136,6 +136,7 @@ TEXTS = {
     "no_city": "Your city has not been configured yet. Use /setup.",
     "menu_hint": "Choose a section from the menu or use /setup.",
 },
+}   
 
 # Existing AI instructions are preserved.
 SYSTEM_PROMPTS = {
