@@ -660,37 +660,9 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
    
     # Language selection.
     if message in ["🇷🇺 Русский", "Русский"]:
-        lang = "ru"
-        context.user_data["lang"] = lang
-        context.user_data["ai_mode"] = False
-        context.user_data["history"] = []
-        await save_user_settings(user_id, language=lang)
-        await update.message.reply_text(
-            TEXTS[lang]["welcome"] + "\n\n" + TEXTS[lang]["menu"],
-            reply_markup=ReplyKeyboardMarkup(
-                TEXTS[lang]["buttons"],
-                resize_keyboard=True,
-            ),
-        )
-        return
+            lang = context.user_data.get("lang", "ru")
 
-    if message in ["🇬🇧 English", "English"]:
-        lang = "en"
-        context.user_data["lang"] = lang
-        context.user_data["ai_mode"] = False
-        context.user_data["history"] = []
-        await save_user_settings(user_id, language=lang)
-        await update.message.reply_text(
-            TEXTS[lang]["welcome"] + "\n\n" + TEXTS[lang]["menu"],
-            reply_markup=ReplyKeyboardMarkup(
-                TEXTS[lang]["buttons"],
-                resize_keyboard=True,
-            ),
-        )
-        return
-
-    lang = context.user_data.get("lang", "ru")
-
+    try:
         saved = await get_user_settings(user_id)
         if saved and saved.get("language") in TEXTS:
             lang = saved["language"]
