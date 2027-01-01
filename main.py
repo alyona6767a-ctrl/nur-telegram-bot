@@ -805,32 +805,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 # RUN BOT
 # ----------------------------
 
-def repair_encoding(value):
-    if not isinstance(value, str):
-        return value
 
-    try:
-        return value.encode("latin1").decode("utf-8")
-    except (UnicodeEncodeError, UnicodeDecodeError):
-        return value
-
-
-def repair_all_texts():
-    for language, texts in TEXTS.items():
-        for key, value in texts.items():
-            if isinstance(value, str):
-                texts[key] = repair_encoding(value)
-            elif isinstance(value, list):
-                texts[key] = [
-                    repair_encoding(item) if isinstance(item, str) else item
-                    for item in value
-                ]
-
-    for key, value in PRAYERS.items():
-        PRAYERS[key] = repair_encoding(value)
-
-
-repair_all_texts()
 def main():
     if not BOT_TOKEN:
         raise RuntimeError(
