@@ -188,7 +188,6 @@ SYSTEM_PROMPTS = {
 def supabase_headers(prefer=None):
     headers = {
         "apikey": SUPABASE_SERVICE_ROLE_KEY,
-        "Authorization": f"Bearer {SUPABASE_SERVICE_ROLE_KEY}",
     }
     if prefer:
         headers["Prefer"] = prefer
