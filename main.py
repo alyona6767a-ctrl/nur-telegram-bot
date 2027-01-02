@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 
 import httpx
 from openai import AsyncOpenAI
-from telegram import Update, ReplyKeyboardMarkup
+from telegram import Update, ReplyKeyboardMarkup, KeyboardButton
 from telegram.ext import (
     Application,
     CommandHandler,
@@ -552,9 +552,113 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
 async def setup_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     lang = context.user_data.get("lang", "ru")
     context.user_data["waiting_for_city"] = True
-    await update.message.reply_text(TEXTS[lang]["ask_city"])
 
+    if lang == "ru":
+        button_text = "📍 Отправить моё местоположение"
+        message = (
+            "Отправь своё местоположение кнопкой ниже "
+            "или напиши город и страну."
+        )
+    else:
+        button_text = "📍 Share my location"
+        message = (
+            "Share your location using the button below "
+            "or type your city and country."
+        )
 
+    keyboard = ReplyKeyboardMarkup(
+        [[KeyboardButton(button_text, request_location=True)]],
+        resize_keyboard=True,
+        one_time_keyboard=True,
+    )
+
+    await update.message.reply_text(
+        message,
+        reply_markup=keyboard,
+    )
+async def handle_location(update: Update, context: ContextTypes.DEFAULT_TYPE):
+    location = update.message.location
+    user_id = update.effective_user.id
+    lang = context.user_data.get("lang", "ru")
+
+    try:
+        async with httpx.AsyncClient(timeout=20) as session:
+            response = await session.get(
+                "https://nominatim.openstreetmap.org/reverse",
+                params={
+                    "format": "jsonv2",
+                    "lat": location.latitude,
+                    "lon": location.longitude,
+                    "zoom": 10,
+                    "addressdetails": 1,
+                },
+                headers={"User-Agent": "NURTelegramBot/1.0"},
+            )
+            response.raise_for_status()
+            result = response.json()
+
+        address = result.get("address", {})
+
+        city = next(
+            (
+                address.get(key)
+                for key in ("city", "town", "village", "municipality")
+                if address.get(key)
+            ),
+            None,
+        )
+        country = address.get("country")
+
+        if not city or not country:
+            raise ValueError("Could not identify city and country")
+
+        city_name = f"{city}, {country}"
+
+        timings, meta = await fetch_prayer_times(
+            city_name,
+            method=3,
+            asr_method="hanafi",
+        )
+
+        timezone = meta.get("timezone") or "UTC"
+
+        await save_user_settings(
+            user_id,
+            city=city_name,
+            timezone=timezone,
+            latitude=location.latitude,
+            longitude=location.longitude,
+            calculation_method="3",
+            asr_method="hanafi",
+            digest_enabled=True,
+            notify_fajr=True,
+            notify_dhuhr=True,
+            notify_asr=True,
+            notify_maghrib=True,
+            notify_isha=True,
+        )
+
+        settings = await get_user_settings(user_id)
+        await setup_user_schedule(context.application, settings)
+
+        context.user_data["waiting_for_city"] = False
+
+        await update.message.reply_text(
+            TEXTS[lang]["city_saved"].format(
+                city=city_name,
+                tz=timezone,
+            ),
+            reply_markup=ReplyKeyboardMarkup(
+                TEXTS[lang]["buttons"],
+                resize_keyboard=True,
+            ),
+        )
+
+    except Exception:
+        logger.exception("Location setup failed for user %s", user_id)
+        await update.message.reply_text(
+            TEXTS[lang]["bad_city"]
+        )
 async def notifications_command(update: Update, context: ContextTypes.DEFAULT_TYPE):
     lang = context.user_data.get("lang", "ru")
     user_id = update.effective_user.id
@@ -925,6 +1029,12 @@ def main():
     application.add_handler(CommandHandler("digest", digest_command))
     application.add_handler(CommandHandler("asr", asr_command))
     application.add_handler(CommandHandler("method", method_command))
+    application.add_handler(
+    MessageHandler(
+        filters.LOCATION,
+        handle_location,
+       )
+   )
     application.add_handler(
         MessageHandler(
             filters.TEXT & ~filters.COMMAND,
