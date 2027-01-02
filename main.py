@@ -674,8 +674,8 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception:
         logger.exception("Could not retrieve language")
 
-    t = TEXTS[lang]
-        if message in ["📒 Сменить язык", "📒 Change language"]:
+t = TEXTS[lang]
+if message in ["📒 Сменить язык", "📒 Change language"]:
         context.user_data["ai_mode"] = False
         context.user_data["waiting_for_language"] = True
         await update.message.reply_text(
@@ -687,7 +687,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
-       if message in ["📜 Меню", "📜 Menu"]:
+if message in ["📜 Меню", "📜 Menu"]:
         context.user_data["ai_mode"] = False
         await update.message.reply_text(
             t["menu"],
@@ -707,7 +707,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         "☪️ Основы ислама": "basics",
         "☪️ Islamic Basics": "basics",
     }
-    if message in sections:
+if message in sections:
         context.user_data["ai_mode"] = False
         section = sections[message]
 
@@ -733,7 +733,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await update.message.reply_text(t[section])
         return
 
-    if message in ["🖇️ ИИ-помощник", "🖇️ AI Assistant"]:
+if message in ["🖇️ ИИ-помощник", "🖇️ AI Assistant"]:
         context.user_data["ai_mode"] = True
         context.user_data["history"] = []
         await update.message.reply_text(
