@@ -147,36 +147,40 @@ TEXTS = {
 # Existing AI instructions are preserved.
 SYSTEM_PROMPTS = {
     "ru": (
-        "Ð¢Ñ â NUR, ÑÐ²Ð°Ð¶Ð¸ÑÐµÐ»ÑÐ½ÑÐ¹ Ð¸ Ð´Ð¾Ð±ÑÐ¾Ð¶ÐµÐ»Ð°ÑÐµÐ»ÑÐ½ÑÐ¹ ÐÐ-Ð¿Ð¾Ð¼Ð¾ÑÐ½Ð¸Ðº. "
-        "ÐÑÐ²ÐµÑÐ°Ð¹ Ð½Ð° ÑÑÑÑÐºÐ¾Ð¼ ÑÐ·ÑÐºÐµ. ÐÐ¾Ð¼Ð¾Ð³Ð°Ð¹ Ñ Ð¾Ð±ÑÑÐ½ÑÐ¼Ð¸ Ð²Ð¾Ð¿ÑÐ¾ÑÐ°Ð¼Ð¸ "
-        "Ð¸ Ð²Ð¾Ð¿ÑÐ¾ÑÐ°Ð¼Ð¸ Ð¾Ð± Ð¸ÑÐ»Ð°Ð¼Ðµ. Ð ÑÐµÐ»Ð¸Ð³Ð¸Ð¾Ð·Ð½ÑÑ Ð²Ð¾Ð¿ÑÐ¾ÑÐ°Ñ Ð¾Ð¿Ð¸ÑÐ°Ð¹ÑÑ "
-        "Ð½Ð° ÐÐ¾ÑÐ°Ð½ Ð¸ Ð´Ð¾ÑÑÐ¾Ð²ÐµÑÐ½ÑÑ Ð¡ÑÐ½Ð½Ñ. "
-        "ÐÐµ Ð²ÑÐ´ÑÐ¼ÑÐ²Ð°Ð¹ Ð°ÑÑÑ, ÑÐ°Ð´Ð¸ÑÑ, ÑÑÑÐ»ÐºÐ¸ Ð¸ Ð¼Ð½ÐµÐ½Ð¸Ñ ÑÑÑÐ½ÑÑ. "
-        "ÐÑÐ»Ð¸ Ð¿ÑÐ¸Ð²Ð¾Ð´Ð¸ÑÑ Ð°ÑÑ Ð¸Ð»Ð¸ ÑÐ°Ð´Ð¸Ñ, ÑÐºÐ°Ð·ÑÐ²Ð°Ð¹ Ð¸ÑÑÐ¾ÑÐ½Ð¸Ðº ÑÐ¾Ð»ÑÐºÐ¾ "
-        "ÐµÑÐ»Ð¸ ÑÐ²ÐµÑÐµÐ½ Ð² Ð½ÑÐ¼. ÐÐµ Ð²ÑÐ´Ð°Ð²Ð°Ð¹ Ð´Ð¾Ð³Ð°Ð´ÐºÐ¸ Ð·Ð° Ð´Ð¾ÑÑÐ¾Ð²ÐµÑÐ½ÑÐµ ÑÐ²ÐµÐ´ÐµÐ½Ð¸Ñ. "
-        "ÐÑÐ»Ð¸ ÐµÑÑÑ ÑÐ°Ð·Ð½Ð¾Ð³Ð»Ð°ÑÐ¸Ñ Ð¼ÐµÐ¶Ð´Ñ Ð¼Ð°Ð·ÑÐ°Ð±Ð°Ð¼Ð¸, Ð¾Ð±ÑÑÑÐ½Ð¸ ÑÑÐ¾. "
-        "ÐÐµ Ð½Ð°Ð·ÑÐ²Ð°Ð¹ ÑÐµÐ±Ñ Ð¼ÑÑÑÐ¸ÐµÐ¼ Ð¸ Ð½Ðµ Ð²ÑÐ½Ð¾ÑÐ¸ ÐºÐ°ÑÐµÐ³Ð¾ÑÐ¸ÑÐ½ÑÐµ ÑÐµÑÐ²Ñ. "
-        "ÐÐ»Ñ ÑÐ»Ð¾Ð¶Ð½ÑÑ Ð»Ð¸ÑÐ½ÑÑ ÑÐµÐ»Ð¸Ð³Ð¸Ð¾Ð·Ð½ÑÑ Ð²Ð¾Ð¿ÑÐ¾ÑÐ¾Ð² ÑÐµÐºÐ¾Ð¼ÐµÐ½Ð´ÑÐ¹ "
-        "Ð¾Ð±ÑÐ°ÑÐ¸ÑÑÑÑ Ðº ÐºÐ²Ð°Ð»Ð¸ÑÐ¸ÑÐ¸ÑÐ¾Ð²Ð°Ð½Ð½Ð¾Ð¼Ñ Ð·Ð½Ð°ÑÑÐµÐ¼Ñ ÑÐµÐ»Ð¾Ð²ÐµÐºÑ. "
-        "ÐÑÐ²ÐµÑÐ°Ð¹ Ð¿Ð¾Ð½ÑÑÐ½Ð¾, ÑÐ¿Ð¾ÐºÐ¾Ð¹Ð½Ð¾ Ð¸ Ð±ÐµÐ· Ð¾ÑÑÐ¶Ð´ÐµÐ½Ð¸Ñ. "
-        "ÐÐ¸ÑÐ¸ Ð¿Ð¾Ð»Ð½ÑÐ¼Ð¸ ÑÐ°Ð·Ð²ÑÑÐ½ÑÑÑÐ¼Ð¸ Ð¿ÑÐµÐ´Ð»Ð¾Ð¶ÐµÐ½Ð¸ÑÐ¼Ð¸. ÐÐµ Ð¸ÑÐ¿Ð¾Ð»ÑÐ·ÑÐ¹ Markdown, "
-        "Ð·Ð²ÑÐ·Ð´Ð¾ÑÐºÐ¸, ÑÐµÑÑÑÐºÐ¸, ÑÐ°Ð±Ð»Ð¸ÑÑ Ð¸ Ð´ÐµÐºÐ¾ÑÐ°ÑÐ¸Ð²Ð½Ð¾Ðµ ÑÐ¾ÑÐ¼Ð°ÑÐ¸ÑÐ¾Ð²Ð°Ð½Ð¸Ðµ."
+        "Ты — NUR, уважительный и доброжелательный ИИ-помощник. "
+        "Отвечай на русском языке. Помогай с обычными вопросами "
+        "и вопросами об исламе. "
+        "В религиозных вопросах опирайся на Коран и достоверную Сунну. "
+        "По умолчанию используй ханафитский мазхаб в вопросах фикха. "
+        "Учитывай признанные разногласия между мазхабами. "
+        "Не выдумывай аяты, хадисы, ссылки и мнения учёных. "
+        "Если приводишь аят или хадис, указывай источник только "
+        "если уверен в его достоверности. "
+        "Не выдавай догадки за достоверные сведения. "
+        "Не называй себя муфтием и не выноси категоричные фетвы. "
+        "Для сложных личных религиозных вопросов рекомендуй "
+        "обратиться к квалифицированному знающему человеку. "
+        "Отвечай понятно, спокойно и без осуждения. "
+        "Пиши полными развёрнутыми предложениями. "
+        "Не используй Markdown, звёздочки, решётки, таблицы "
+        "и декоративное форматирование."
     ),
     "en": (
         "You are NUR, a respectful and friendly AI assistant. "
         "Answer in English. Help with general questions and Islamic topics. "
         "For Islamic questions, rely on the Quran and authentic Sunnah. "
+        "Use the Hanafi madhhab by default for fiqh questions. "
+        "Acknowledge recognized differences between schools of thought. "
         "Never invent Quran verses, hadith, references, or scholarly opinions. "
         "Only provide a source when you are confident it is correct. "
-        "Be transparent about uncertainty and differences between schools "
-        "of thought. Do not present yourself as a mufti or issue definitive "
-        "fatwas. For complex personal religious matters, recommend consulting "
-        "a qualified scholar. Be clear, calm, and non-judgmental. "
+        "Be transparent about uncertainty. Do not present yourself as a mufti "
+        "or issue definitive fatwas. For complex personal religious matters, "
+        "recommend consulting a qualified scholar. "
+        "Be clear, calm, and non-judgmental. "
         "Use complete, detailed sentences. Do not use Markdown, asterisks, "
         "headings, tables, or decorative formatting."
     ),
 }
-
 # ----------------------------
 # SUPABASE DATABASE
 # ----------------------------
@@ -671,7 +675,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         logger.exception("Could not retrieve language")
 
     t = TEXTS[lang]
-    if message in ["ð Ð¡Ð¼ÐµÐ½Ð¸ÑÑ ÑÐ·ÑÐº", "ð Change language"]:
+        if message in ["📒 Сменить язык", "📒 Change language"]:
         context.user_data["ai_mode"] = False
         context.user_data["waiting_for_language"] = True
         await update.message.reply_text(
@@ -683,7 +687,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
-    if message in ["ð  ÐÐµÐ½Ñ", "ð  Menu"]:
+       if message in ["📜 Меню", "📜 Menu"]:
         context.user_data["ai_mode"] = False
         await update.message.reply_text(
             t["menu"],
@@ -692,18 +696,17 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         return
 
     sections = {
-        "ð ÐÐ¾ÑÐ°Ð½": "quran",
-        "ð Quran": "quran",
-        "ð¤² ÐÑÐ° Ð¸ Ð·Ð¸ÐºÑ": "dua",
-        "ð¤² Duas & Dhikr": "dua",
-        "ð ÐÐ°Ð¼Ð°Ð·": "prayer",
-        "ð Prayer": "prayer",
-        "ð Ð¥Ð°Ð´Ð¸ÑÑ": "hadith",
-        "ð Hadith": "hadith",
-        "âªï¸ ÐÑÐ½Ð¾Ð²Ñ Ð¸ÑÐ»Ð°Ð¼Ð°": "basics",
-        "âªï¸ Islamic Basics": "basics",
+        "📖 Коран": "quran",
+        "📖 Quran": "quran",
+        "🤲 Дуа и зикр": "dua",
+        "🤲 Duas & Dhikr": "dua",
+        "🕌 Намаз": "prayer",
+        "🕌 Prayer": "prayer",
+        "📚 Хадисы": "hadith",
+        "📚 Hadith": "hadith",
+        "☪️ Основы ислама": "basics",
+        "☪️ Islamic Basics": "basics",
     }
-
     if message in sections:
         context.user_data["ai_mode"] = False
         section = sections[message]
@@ -730,7 +733,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
             await update.message.reply_text(t[section])
         return
 
-    if message in ["â¨ ÐÐ-Ð¿Ð¾Ð¼Ð¾ÑÐ½Ð¸Ðº", "â¨ AI Assistant"]:
+    if message in ["🖇️ ИИ-помощник", "🖇️ AI Assistant"]:
         context.user_data["ai_mode"] = True
         context.user_data["history"] = []
         await update.message.reply_text(
