@@ -50,11 +50,11 @@ MODEL = "openai/gpt-oss-20b"
 # Documentation: https://aladhan.com/prayer-times-api
 ALADHAN_URL = "https://api.aladhan.com/v1/timingsByCity"
 PRAYERS = {
-    "Fajr": "Ð¤Ð°Ð´Ð¶Ñ",
-    "Dhuhr": "ÐÑÑÑ",
-    "Asr": "ÐÑÑ",
-    "Maghrib": "ÐÐ°Ð³ÑÐ¸Ð±",
-    "Isha": "ÐÑÐ°",
+    "Fajr": "Фаджр",
+    "Dhuhr": "Зухр",
+    "Asr": "Аср",
+    "Maghrib": "Магриб",
+    "Isha": "Иша",
 }
 METHODS = {
     1: "Karachi",
@@ -89,7 +89,7 @@ TEXTS = {
     "prayer": "🕌 Расписание рассчитывается через AlAdhan. Для настройки города используй /setup. Уведомления: /notifications. Сверяй время с местной мечетью: методы расчёта могут отличаться.",
     "hadith": "📚 Раздел хадисов будет расширяться. NUR не будет выдумывать хадисы и их источники.",
     "basics": "☪️ NUR опирается на Коран и достоверную Сунну. По умолчанию для вопросов фикха используется ханафитский мазхаб; признанные разногласия будут обозначаться.",
-    "ai": "✨ Напиши свой вопрос.\nЯ постараюсь помочь, опираясь на Коран и достоверную Сунну.\n\nДля выхода нажми «🏠 Меню».",
+    "ai": "✨ Напиши свой вопрос.\nЯ постараюсь помочь, опираясь на Коран и достоверную Сунну.\n\nДля выхода нажми «📜 Меню».",
     "thinking": "🤍 Подожди немного, я готовлю ответ...",
     "error": "Не получилось получить ответ. Попробуй ещё раз немного позже.",
     "no_key": "ИИ пока не настроен. Попробуй позже.",
@@ -123,7 +123,7 @@ TEXTS = {
     "prayer": "🕌 Prayer times are calculated through AlAdhan. Set your city with /setup. Notifications: /notifications. Please compare the timings with your local mosque, as calculation methods may differ.",
     "hadith": "📚 The hadith section will grow. NUR will never invent hadiths or their sources.",
     "basics": "☪️ NUR relies on the Quran and authentic Sunnah. The Hanafi madhhab is used by default for fiqh questions; recognized differences of opinion will be explained.",
-    "ai": "✨ Send me your question.\nI will try to help using the Quran and authentic Sunnah.\n\nTo leave, press «🏠 Menu».",
+    "ai": "✨ Send me your question.\nI will try to help using the Quran and authentic Sunnah.\n\nTo leave, press «📜 Menu».",
     "thinking": "🤍 Please wait, I'm preparing an answer...",
     "error": "I couldn't get an answer. Please try again a little later.",
     "no_key": "AI is not configured yet. Please try again later.",
@@ -305,19 +305,36 @@ def remove_jobs(application, prefix):
 
 async def send_prayer_alert(context: ContextTypes.DEFAULT_TYPE):
     data = context.job.data
+
     names = {
-        "Fajr": ("ÐÐ°ÑÑÑÐ¿Ð¸Ð»Ð¾ Ð²ÑÐµÐ¼Ñ Ð¤Ð°Ð´Ð¶ÑÐ° ð", "Fajr time has begun ð"),
-        "Dhuhr": ("ÐÐ°ÑÑÑÐ¿Ð¸Ð»Ð¾ Ð²ÑÐµÐ¼Ñ ÐÑÑÑÐ° ð", "Dhuhr time has begun ð"),
-        "Asr": ("ÐÐ°ÑÑÑÐ¿Ð¸Ð»Ð¾ Ð²ÑÐµÐ¼Ñ ÐÑÑÐ° ð", "Asr time has begun ð"),
-        "Maghrib": ("ÐÐ°ÑÑÑÐ¿Ð¸Ð»Ð¾ Ð²ÑÐµÐ¼Ñ ÐÐ°Ð³ÑÐ¸Ð±Ð° ð", "Maghrib time has begun ð"),
-        "Isha": ("ÐÐ°ÑÑÑÐ¿Ð¸Ð»Ð¾ Ð²ÑÐµÐ¼Ñ ÐÑÐ° ð", "Isha time has begun ð"),
+        "Fajr": (
+            "Наступило время Фаджра 🕌",
+            "Fajr time has begun 🕌",
+        ),
+        "Dhuhr": (
+            "Наступило время Зухра 🕌",
+            "Dhuhr time has begun 🕌",
+        ),
+        "Asr": (
+            "Наступило время Асра 🕌",
+            "Asr time has begun 🕌",
+        ),
+        "Maghrib": (
+            "Наступило время Магриба 🕌",
+            "Maghrib time has begun 🕌",
+        ),
+        "Isha": (
+            "Наступило время Иша 🕌",
+            "Isha time has begun 🕌",
+        ),
     }
+
     lang = data.get("lang", "ru")
+
     await context.bot.send_message(
         chat_id=data["user_id"],
         text=names[data["prayer"]][0 if lang == "ru" else 1],
     )
-
 
 async def schedule_today_prayers(application, settings):
     user_id = int(settings["telegram_id"])
@@ -367,38 +384,77 @@ async def refresh_prayers(context: ContextTypes.DEFAULT_TYPE):
 
 def build_daily_digest(settings, lang):
     timezone = settings.get("timezone") or "UTC"
+
     try:
-        day_number = datetime.now(ZoneInfo(timezone)).timetuple().tm_yday
+        day_number = datetime.now(
+            ZoneInfo(timezone)
+        ).timetuple().tm_yday
     except Exception:
         day_number = datetime.utcnow().timetuple().tm_yday
 
     verses = [
-        ("ÐÐ¾Ð¸ÑÑÐ¸Ð½Ñ, Ð·Ð° ÑÑÐ³Ð¾ÑÑÑÑ â Ð¾Ð±Ð»ÐµÐ³ÑÐµÐ½Ð¸Ðµ.", "Indeed, with hardship comes ease.", "ÐÐ¾ÑÐ°Ð½, 94:6"),
-        ("ÐÐ¾Ð¼Ð¸Ð½Ð°Ð¹ÑÐµ ÐÐµÐ½Ñ, Ð¸ Ð¯ Ð±ÑÐ´Ñ Ð¿Ð¾Ð¼Ð½Ð¸ÑÑ Ð¾ Ð²Ð°Ñ.", "Remember Me; I will remember you.", "ÐÐ¾ÑÐ°Ð½, 2:152"),
-        ("ÐÐ»Ð»Ð°Ñ Ð½Ðµ Ð²Ð¾Ð·Ð»Ð°Ð³Ð°ÐµÑ Ð½Ð° Ð´ÑÑÑ ÑÐ²ÐµÑÑ ÐµÑ Ð²Ð¾Ð·Ð¼Ð¾Ð¶Ð½Ð¾ÑÑÐµÐ¹.", "Allah does not burden a soul beyond its capacity.", "ÐÐ¾ÑÐ°Ð½, 2:286"),
-        ("Ð ÐÐ½ â Ð¢Ð¾Ñ, ÐÑÐ¾ Ð¿ÑÐ¸Ð½Ð¸Ð¼Ð°ÐµÑ Ð¿Ð¾ÐºÐ°ÑÐ½Ð¸Ðµ Ð¾Ñ Ð¡Ð²Ð¾Ð¸Ñ ÑÐ°Ð±Ð¾Ð².", "He is the One who accepts repentance from His servants.", "ÐÐ¾ÑÐ°Ð½, 42:25"),
-        ("ÐÐ¾Ð¸ÑÑÐ¸Ð½Ðµ, ÑÐµÑÐ´ÑÐ° Ð½Ð°ÑÐ¾Ð´ÑÑ ÑÑÐ¿Ð¾ÐºÐ¾ÐµÐ½Ð¸Ðµ Ð² Ð¿Ð¾Ð¼Ð¸Ð½Ð°Ð½Ð¸Ð¸ ÐÐ»Ð»Ð°ÑÐ°.", "Surely, in the remembrance of Allah do hearts find comfort.", "ÐÐ¾ÑÐ°Ð½, 13:28"),
-        ("Ð ÐÐ»Ð»Ð°Ñ â Ð»ÑÑÑÐ¸Ð¹ Ð¸Ð· Ð¾Ð±ÐµÑÐ¿ÐµÑÐ¸Ð²Ð°ÑÑÐ¸Ñ ÑÐ´ÐµÐ»Ð¾Ð¼.", "Allah is the Best of providers.", "ÐÐ¾ÑÐ°Ð½, 62:11"),
-        ("ÐÑÐ¾ ÑÐ¿Ð¾Ð²Ð°ÐµÑ Ð½Ð° ÐÐ»Ð»Ð°ÑÐ°, ÑÐ¾Ð¼Ñ Ð´Ð¾ÑÑÐ°ÑÐ¾ÑÐ½Ð¾ ÐÐ³Ð¾.", "Whoever puts their trust in Allah, He is sufficient for them.", "ÐÐ¾ÑÐ°Ð½, 65:3"),
+        (
+            "Воистину, за тягостью наступает облегчение.",
+            "Indeed, with hardship comes ease.",
+            "Коран, 94:6",
+        ),
+        (
+            "Поминайте Меня, и Я буду помнить о вас.",
+            "Remember Me; I will remember you.",
+            "Коран, 2:152",
+        ),
+        (
+            "Аллах не возлагает на душу сверх её возможностей.",
+            "Allah does not burden a soul beyond its capacity.",
+            "Коран, 2:286",
+        ),
+        (
+            "Он принимает покаяние от Своих рабов.",
+            "He is the One who accepts repentance from His servants.",
+            "Коран, 42:25",
+        ),
+        (
+            "Сердца находят успокоение в поминании Аллаха.",
+            "Surely, in the remembrance of Allah do hearts find comfort.",
+            "Коран, 13:28",
+        ),
+        (
+            "Аллах — Наилучший из дарующих удел.",
+            "Allah is the Best of providers.",
+            "Коран, 62:11",
+        ),
+        (
+            "Тому, кто уповает на Аллаха, Его достаточно.",
+            "Whoever puts their trust in Allah, He is sufficient for them.",
+            "Коран, 65:3",
+        ),
     ]
+
     verse = verses[(day_number - 1) % len(verses)]
 
     if lang == "ru":
         return (
-            "ð ÐÑÑ Ð´Ð½Ñ\n"
-            f"{verse[0]}\n{verse[2]}\n(Ð¡Ð¼ÑÑÐ»Ð¾Ð²Ð¾Ð¹ Ð¿ÐµÑÐµÐ²Ð¾Ð´)\n\n"
-            "ï·º Ð¡Ð°Ð»Ð°Ð²Ð°Ñ: ÐÐ»Ð»Ð°ÑÑÐ¼Ð¼Ð° ÑÐ°Ð»Ð»Ð¸ Ð²Ð° ÑÐ°Ð»Ð»Ð¸Ð¼ âÐ°Ð»Ñ ÐÑÑÐ°Ð¼Ð¼Ð°Ð´.\n\n"
-            "ð¤² ÐÐ¸ÐºÑ: Ð¡ÑÐ±ÑÐ°Ð½ÐÐ»Ð»Ð°Ñ â¢ ÐÐ»ÑÑÐ°Ð¼Ð´ÑÐ»Ð¸Ð»Ð»ÑÑ â¢ ÐÐ»Ð»Ð°ÑÑ ÐÐºÐ±Ð°Ñ\n"
-            "ÐÑÐµÑÐ¸ÑÑ ÐÐ»Ð»Ð°Ñ â¢ Ð¥Ð²Ð°Ð»Ð° ÐÐ»Ð»Ð°ÑÑ â¢ ÐÐ»Ð»Ð°Ñ ÐÐµÐ»Ð¸Ðº."
+            "🌙 Аят дня\n"
+            f"{verse[0]}\n"
+            f"{verse[2]}\n"
+            "(Смысловой перевод)\n\n"
+            "ﷺ Салават:\n"
+            "Аллахумма салли ва саллим 'аля Мухаммад.\n\n"
+            "🤲 Зикр:\n"
+            "СубханАллах • Альхамдулиллях • Аллаху Акбар\n"
+            "Пречист Аллах • Хвала Аллаху • Аллах Велик."
         )
 
     return (
-        "ð Verse of the day\n"
-        f"{verse[1]}\n{verse[2]}\n(Meaning-based translation)\n\n"
-        "ï·º Salawat: Allahumma salli wa sallim âala Muhammad.\n\n"
-        "ð¤² Dhikr: SubhanAllah â¢ Alhamdulillah â¢ Allahu Akbar"
+        "🌙 Verse of the day\n"
+        f"{verse[1]}\n"
+        f"{verse[2]}\n"
+        "(Meaning-based translation)\n\n"
+        "ﷺ Salawat:\n"
+        "Allahumma salli wa sallim 'ala Muhammad.\n\n"
+        "🤲 Dhikr:\n"
+        "SubhanAllah • Alhamdulillah • Allahu Akbar"
     )
-
 
 async def send_daily_digest(context: ContextTypes.DEFAULT_TYPE):
     user_id = int(context.job.data["user_id"])
@@ -622,11 +678,55 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     message = update.message.text.strip()
     user_id = update.effective_user.id
 
-    # The user is entering a city and country after /setup or /timezone.
-    if context.user_data.get("waiting_for_city"):
-        context.user_data["waiting_for_city"] = False
+    # Language selection
+    if message in ["🇷🇺 Русский", "Русский", "🇬🇧 English", "English"]:
+        lang = "ru" if message in ["🇷🇺 Русский", "Русский"] else "en"
+        context.user_data["lang"] = lang
+        context.user_data["waiting_for_language"] = False
+        context.user_data["ai_mode"] = False
+        context.user_data["history"] = []
+
+        try:
+            await save_user_settings(user_id, language=lang)
+        except Exception:
+            logger.exception("Could not save user language")
+
+        await update.message.reply_text(
+            TEXTS[lang]["welcome"] + "\n\n" + TEXTS[lang]["menu"],
+            reply_markup=ReplyKeyboardMarkup(
+                TEXTS[lang]["buttons"],
+                resize_keyboard=True,
+            ),
+        )
+        return
+
+    try:
+        saved = await get_user_settings(user_id)
+        if saved and saved.get("language") in TEXTS:
+            lang = saved["language"]
+            context.user_data["lang"] = lang
+        else:
+            lang = context.user_data.get("lang", "ru")
+    except Exception:
+        logger.exception("Could not retrieve language")
         lang = context.user_data.get("lang", "ru")
 
+    t = TEXTS[lang]
+
+    # Waiting for language selection
+    if context.user_data.get("waiting_for_language"):
+        await update.message.reply_text(
+            t["language"],
+            reply_markup=ReplyKeyboardMarkup(
+                [["🇷🇺 Русский", "🇬🇧 English"]],
+                resize_keyboard=True,
+            ),
+        )
+        return
+
+    # City setup
+    if context.user_data.get("waiting_for_city"):
+        context.user_data["waiting_for_city"] = False
         try:
             timings, meta = await fetch_prayer_times(
                 message,
@@ -653,50 +753,16 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
             settings = await get_user_settings(user_id)
             await setup_user_schedule(context.application, settings)
+
             await update.message.reply_text(
-                TEXTS[lang]["city_saved"].format(city=message, tz=timezone)
+                t["city_saved"].format(city=message, tz=timezone)
             )
         except Exception:
             logger.exception("City setup failed for user %s", user_id)
-            await update.message.reply_text(TEXTS[lang]["bad_city"])
+            await update.message.reply_text(t["bad_city"])
         return
 
-   
-    # Language selection.
-    
-    # Language selection.
-    if message in ["🇷🇺 Русский", "Русский", "🇬🇧 English", "English"]:
-        lang = "ru" if message in ["🇷🇺 Русский", "Русский"] else "en"
-        context.user_data["lang"] = lang
-        context.user_data["waiting_for_language"] = False
-
-        try:
-            await save_user_settings(user_id, language=lang)
-        except Exception:
-            logger.exception("Could not save language")
-
-        t = TEXTS[lang]
-        await update.message.reply_text(
-            t["welcome"] + "\n\n" + t["menu"],
-            reply_markup=ReplyKeyboardMarkup(
-                t["buttons"],
-                resize_keyboard=True,
-            ),
-        )
-        return
-
-    lang = context.user_data.get("lang", "ru")
-
-    try:
-        saved = await get_user_settings(user_id)
-        if saved and saved.get("language") in TEXTS:
-            lang = saved["language"]
-            context.user_data["lang"] = lang
-    except Exception:
-        logger.exception("Could not retrieve language")
-
-    t = TEXTS[lang]
-
+    # Change language
     if message in ["📒 Сменить язык", "📒 Change language"]:
         context.user_data["ai_mode"] = False
         context.user_data["waiting_for_language"] = True
@@ -709,6 +775,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
+    # Main menu
     if message in ["📜 Меню", "📜 Menu"]:
         context.user_data["ai_mode"] = False
         await update.message.reply_text(
@@ -720,6 +787,7 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
+    # Sections
     sections = {
         "📖 Коран": "quran",
         "📖 Quran": "quran",
@@ -759,15 +827,16 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 )
 
             await update.message.reply_text(dua_text)
-
         else:
             await update.message.reply_text(t[section])
 
         return
 
+    # AI assistant
     if message in ["🖇️ ИИ-помощник", "🖇️ AI Assistant"]:
         context.user_data["ai_mode"] = True
         context.user_data["history"] = []
+
         await update.message.reply_text(
             t["ai"],
             reply_markup=ReplyKeyboardMarkup(
@@ -777,16 +846,18 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
         )
         return
 
-    # AI chat remains connected to Groq as before.
+    # AI conversation
     if context.user_data.get("ai_mode"):
         if not GROQ_API_KEY:
             await update.message.reply_text(t["no_key"])
             return
+
         if len(message) > 2000:
             await update.message.reply_text(t["long"])
             return
 
         await update.message.reply_text(t["thinking"])
+
         history = context.user_data.get("history", [])
         new_history = (
             history + [{"role": "user", "content": message}]
@@ -802,20 +873,27 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 messages=messages,
                 max_completion_tokens=1800,
             )
+
             answer = response.choices[0].message.content or t["error"]
             answer = plain_text_answer(answer)
-            new_history.append({"role": "assistant", "content": answer})
+
+            new_history.append(
+                {"role": "assistant", "content": answer}
+            )
             context.user_data["history"] = new_history[-10:]
 
             for index in range(0, len(answer), 4000):
-                await update.message.reply_text(answer[index:index + 4000])
+                await update.message.reply_text(
+                    answer[index:index + 4000]
+                )
+
         except Exception:
             logger.exception("Groq API request failed")
             await update.message.reply_text(t["error"])
+
         return
 
     await update.message.reply_text(t["menu_hint"])
-
 
 # ----------------------------
 # RUN BOT
