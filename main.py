@@ -663,8 +663,29 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
    
     # Language selection.
-    if message in ["🇷🇺 Русский", "Русский"]:
-      lang = context.user_data.get("lang", "ru")
+    
+    # Language selection.
+    if message in ["🇷🇺 Русский", "Русский", "🇬🇧 English", "English"]:
+        lang = "ru" if message in ["🇷🇺 Русский", "Русский"] else "en"
+        context.user_data["lang"] = lang
+        context.user_data["waiting_for_language"] = False
+
+        try:
+            await save_user_settings(user_id, language=lang)
+        except Exception:
+            logger.exception("Could not save language")
+
+        t = TEXTS[lang]
+        await update.message.reply_text(
+            t["welcome"] + "\n\n" + t["menu"],
+            reply_markup=ReplyKeyboardMarkup(
+                t["buttons"],
+                resize_keyboard=True,
+            ),
+        )
+        return
+
+    lang = context.user_data.get("lang", "ru")
 
     try:
         saved = await get_user_settings(user_id)
@@ -674,24 +695,28 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
     except Exception:
         logger.exception("Could not retrieve language")
 
-t = TEXTS[lang]
-if message in ["📒 Сменить язык", "📒 Change language"]:
+    t = TEXTS[lang]
+
+    if message in ["📒 Сменить язык", "📒 Change language"]:
         context.user_data["ai_mode"] = False
         context.user_data["waiting_for_language"] = True
         await update.message.reply_text(
-            TEXTS[lang]["language"],
+            t["language"],
             reply_markup=ReplyKeyboardMarkup(
-                [["ð·ðº Ð ÑÑÑÐºÐ¸Ð¹", "ð¬ð§ English"]],
+                [["🇷🇺 Русский", "🇬🇧 English"]],
                 resize_keyboard=True,
             ),
         )
         return
 
-if message in ["📜 Меню", "📜 Menu"]:
+    if message in ["📜 Меню", "📜 Menu"]:
         context.user_data["ai_mode"] = False
         await update.message.reply_text(
             t["menu"],
-            reply_markup=ReplyKeyboardMarkup(t["buttons"], resize_keyboard=True),
+            reply_markup=ReplyKeyboardMarkup(
+                t["buttons"],
+                resize_keyboard=True,
+            ),
         )
         return
 
@@ -707,33 +732,40 @@ if message in ["📜 Меню", "📜 Menu"]:
         "☪️ Основы ислама": "basics",
         "☪️ Islamic Basics": "basics",
     }
-if message in sections:
+
+    if message in sections:
         context.user_data["ai_mode"] = False
         section = sections[message]
 
         if section == "quran":
             settings = await get_user_settings(user_id) or {}
-            await update.message.reply_text(build_daily_digest(settings, lang))
+            await update.message.reply_text(
+                build_daily_digest(settings, lang)
+            )
+
         elif section == "dua":
             if lang == "ru":
                 dua_text = (
-                    "ð¤² Ð¡ÑÐ±ÑÐ°Ð½ÐÐ»Ð»Ð°Ñ â ÐÑÐµÑÐ¸ÑÑ ÐÐ»Ð»Ð°Ñ.\n"
-                    "ÐÐ»ÑÑÐ°Ð¼Ð´ÑÐ»Ð¸Ð»Ð»ÑÑ â Ð¥Ð²Ð°Ð»Ð° ÐÐ»Ð»Ð°ÑÑ.\n"
-                    "ÐÐ»Ð»Ð°ÑÑ ÐÐºÐ±Ð°Ñ â ÐÐ»Ð»Ð°Ñ ÐÐµÐ»Ð¸Ðº.\n\n"
-                    "Ð­ÑÐ¾ Ð¸Ð·Ð²ÐµÑÑÐ½ÑÐµ ÑÐ¾ÑÐ¼Ñ Ð¿Ð¾Ð¼Ð¸Ð½Ð°Ð½Ð¸Ñ ÐÐ»Ð»Ð°ÑÐ°."
+                    "🤲 СубханАллах — Пречист Аллах.\n"
+                    "Альхамдулиллях — Хвала Аллаху.\n"
+                    "Аллаху Акбар — Аллах Велик.\n\n"
+                    "Это известные формы поминания Аллаха."
                 )
             else:
                 dua_text = (
-                    "ð¤² SubhanAllah â Glory be to Allah.\n"
-                    "Alhamdulillah â Praise be to Allah.\n"
-                    "Allahu Akbar â Allah is the Greatest."
+                    "🤲 SubhanAllah — Glory be to Allah.\n"
+                    "Alhamdulillah — Praise be to Allah.\n"
+                    "Allahu Akbar — Allah is the Greatest."
                 )
+
             await update.message.reply_text(dua_text)
+
         else:
             await update.message.reply_text(t[section])
+
         return
 
-if message in ["🖇️ ИИ-помощник", "🖇️ AI Assistant"]:
+    if message in ["🖇️ ИИ-помощник", "🖇️ AI Assistant"]:
         context.user_data["ai_mode"] = True
         context.user_data["history"] = []
         await update.message.reply_text(
